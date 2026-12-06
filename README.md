@@ -28,6 +28,10 @@ Có thể đưa các file tĩnh lên GitHub Pages hoặc Cloudflare Pages. Khôn
 
 Website tĩnh không thể tự gửi thông báo khi đóng trên iPhone. Telegram qua Worker Cron mới chạy được khi người dùng không mở website. Web Push trên iPhone cần PWA đã thêm vào Home Screen, HTTPS, quyền thông báo và một backend lưu subscription; đây là giới hạn của nền tảng, không nên giả định là tự động sẵn có.
 
+## Đăng ký tài khoản Supabase
+
+Trong Supabase vào **Authentication → URL Configuration**, đặt Site URL là `https://minhman2003.github.io/QLCK/` và thêm URL này vào Redirect URLs. Nếu bật Confirm email, người dùng phải mở email xác nhận (kiểm tra cả Spam) trước khi đăng nhập. Website có nút gửi lại email xác nhận.
+
 ## Lưu ý sức khỏe
 
 Ngày rụng trứng/cửa sổ dễ thụ thai chỉ là ước tính dựa trên dữ liệu chu kỳ, không phải biện pháp tránh thai hay chẩn đoán y tế. Nếu đau dữ dội, kéo dài hoặc bất thường, hãy trao đổi với nhân viên y tế.
