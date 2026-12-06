@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="Theo dõi chu kỳ kinh nguyệt riêng tư, nhẹ nhàng và dễ sử dụng.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <title>HerCycle — Theo dõi chu kỳ</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✿</span><div><strong>HerCycle</strong><small>không gian riêng của bạn</small></div></div>
+      <button class="icon-btn" id="openSettings" aria-label="Mở cài đặt">⚙</button>
+    </header>
+
+    <main>
+      <section id="dashboard" class="page active" data-page="dashboard">
+        <div class="greeting"><div><p class="eyebrow" id="todayLabel">HÔM NAY</p><h1>Xin chào, <span>bạn nhé.</span></h1></div><div class="mood-orb">☼</div></div>
+        <div id="emptyState" class="empty-card hidden"><div class="empty-icon">♡</div><h2>Bắt đầu ghi lại chu kỳ</h2><p>Chỉ cần ngày bắt đầu kỳ gần nhất, HerCycle sẽ giúp bạn nhìn thấy nhịp điệu của cơ thể.</p><button class="primary-btn" data-action="open-cycle">+ Thêm kỳ kinh đầu tiên</button></div>
+        <div id="dashboardContent">
+          <div class="hero-card"><div><p class="eyebrow">KỲ TIẾP THEO DỰ KIẾN</p><div class="hero-date" id="nextPeriodDate">—</div><p class="muted" id="countdown">Hãy thêm dữ liệu để bắt đầu</p></div><div class="ring" id="cycleRing"><span id="cycleDay">—</span><small>ngày chu kỳ</small></div></div>
+          <div class="stats-grid"><article class="stat-card"><span class="stat-icon lavender">◒</span><p>Trạng thái</p><strong id="cycleStatus">Chưa có dữ liệu</strong></article><article class="stat-card"><span class="stat-icon peach">⌁</span><p>Chu kỳ trung bình</p><strong><span id="avgCycle">—</span> ngày</strong></article><article class="stat-card"><span class="stat-icon yellow">♡</span><p>Cửa sổ dễ thụ thai</p><strong id="fertileWindow">—</strong></article></div>
+          <div class="section-heading"><div><p class="eyebrow">TỔNG QUAN</p><h2>Nhịp điệu tháng này</h2></div><button class="text-btn" data-page-link="calendar">Xem lịch →</button></div>
+          <div class="timeline-card"><div class="timeline" id="timeline"></div><div class="timeline-labels"><span>Ngày 1</span><span>Hôm nay</span><span id="timelineEnd">Ngày 28</span></div></div>
+          <div class="tip-card"><span>✦</span><div><strong>Lắng nghe cơ thể</strong><p>Dự đoán chỉ mang tính tham khảo, không phải biện pháp tránh thai hay chẩn đoán y tế.</p></div></div>
+        </div>
+      </section>
+
+      <section id="calendar" class="page" data-page="calendar"><div class="page-title"><div><p class="eyebrow">LỊCH CỦA BẠN</p><h1>Lịch chu kỳ</h1></div><button class="primary-btn small" data-action="open-cycle">+ Ghi kỳ</button></div><div class="calendar-card"><div class="calendar-nav"><button class="icon-btn" id="prevMonth">‹</button><h2 id="monthTitle"></h2><button class="icon-btn" id="nextMonth">›</button></div><div class="weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="legend"><span><i class="dot period"></i> Kỳ kinh</span><span><i class="dot fertile"></i> Dễ thụ thai</span><span><i class="dot ovulation"></i> Rụng trứng</span><span><i class="dot symptom"></i> Có triệu chứng</span></div></div><div id="selectedDay" class="day-detail hidden"></div></section>
+
+      <section id="history" class="page" data-page="history"><div class="page-title"><div><p class="eyebrow">DỮ LIỆU THỰC TẾ</p><h1>Lịch sử chu kỳ</h1></div><button class="primary-btn small" data-action="open-cycle">+ Thêm kỳ</button></div><div class="history-list" id="historyList"></div></section>
+
+      <section id="insights" class="page" data-page="insights"><div class="page-title"><div><p class="eyebrow">NHÌN LẠI</p><h1>Thống kê</h1></div></div><div class="insight-grid"><article class="metric-card"><p>Chu kỳ trung bình</p><strong><span id="insightAvg">—</span> <small>ngày</small></strong><span class="trend">Dựa trên dữ liệu đã ghi</span></article><article class="metric-card"><p>Ngày hành kinh TB</p><strong><span id="insightBleed">—</span> <small>ngày</small></strong><span class="trend">Mỗi kỳ</span></article></div><div class="chart-card"><div class="section-heading"><div><p class="eyebrow">ĐỘ DÀI CHU KỲ</p><h2>Xu hướng gần đây</h2></div></div><div id="cycleChart" class="bar-chart"></div></div><div class="care-card"><strong>♡ Một lời nhắc dịu dàng</strong><p>Nếu cơn đau dữ dội, kéo dài hoặc bất thường, hãy trao đổi với nhân viên y tế. HerCycle không thay thế tư vấn y khoa.</p></div></section>
+
+      <section id="settings" class="page" data-page="settings"><div class="page-title"><div><p class="eyebrow">RIÊNG TƯ & TÙY CHỈNH</p><h1>Cài đặt</h1></div></div><div class="settings-list"><button class="setting-row" data-action="open-auth"><span class="setting-icon">⇄</span><span><strong>Tài khoản & đồng bộ</strong><small id="authStatus">Chưa đăng nhập — chỉ lưu trên thiết bị</small></span><b>›</b></button><button class="setting-row" data-action="open-reminders"><span class="setting-icon">♧</span><span><strong>Nhắc nhở</strong><small>Thiết lập ngày và giờ thông báo</small></span><b>›</b></button><button class="setting-row" data-action="open-telegram"><span class="setting-icon">➤</span><span><strong>Telegram</strong><small id="telegramStatus">Chưa kết nối</small></span><b>›</b></button><button class="setting-row" data-action="export"><span class="setting-icon">⇩</span><span><strong>Sao lưu dữ liệu</strong><small>Tải xuống một bản sao riêng tư</small></span><b>›</b></button><button class="setting-row" data-action="import"><span class="setting-icon">⇧</span><span><strong>Khôi phục dữ liệu</strong><small>Nhập bản sao JSON đã lưu</small></span><b>›</b></button></div><div class="privacy-note"><span>⌁</span><div><strong>Dữ liệu của bạn thuộc về bạn</strong><p>Dữ liệu được lưu trên thiết bị này. Khi đăng nhập, HerCycle sẽ đồng bộ bản ghi riêng của bạn lên Supabase có RLS bảo vệ.</p></div></div><input type="file" id="importFile" accept="application/json" hidden></section>
+    </main>
+
+    <nav class="bottom-nav"><button class="nav-item active" data-page-link="dashboard"><span>⌂</span>Hôm nay</button><button class="nav-item" data-page-link="calendar"><span>▦</span>Lịch</button><button class="nav-item" data-page-link="history"><span>◷</span>Lịch sử</button><button class="nav-item" data-page-link="insights"><span>⌁</span>Thống kê</button></nav>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

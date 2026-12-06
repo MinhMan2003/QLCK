@@ -1,0 +1,5 @@
+*.json.backup
+*.backup.json
+.env
+.wrangler/
+node_modules/
