@@ -16,9 +16,9 @@ function parse(s){return new Date(`${s}T12:00:00`)}
 function fmt(s,opts={day:'numeric',month:'long',year:'numeric'}){return new Intl.DateTimeFormat('vi-VN',opts).format(parse(s))}
 function diff(a,b){return Math.round((dateOnly(parse(b))-dateOnly(parse(a)))/86400000)}
 function sorted(){return [...state.cycles].sort((a,b)=>a.start.localeCompare(b.start))}
-function averageCycle(){let c=sorted();if(c.length<2)return c[0]?.length||28;let gaps=c.slice(1).map((x,i)=>diff(c[i].start,x.start));return Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)}
+function averageCycle(){let c=sorted();if(c.length<2)return 28;let gaps=c.slice(1).map((x,i)=>diff(c[i].start,x.start)).filter(x=>x>=15&&x<=90);return gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):28}
 function latest(){return sorted().at(-1)}
-function predictions(){let l=latest();if(!l)return null;let avg=averageCycle(), next=new Date(parse(l.start));next.setDate(next.getDate()+avg);let ov=new Date(next);ov.setDate(ov.getDate()-14);return {avg,next:iso(next),ov:iso(ov),fertileStart:iso(new Date(ov.getFullYear(),ov.getMonth(),ov.getDate()-5)),fertileEnd:iso(new Date(ov.getFullYear(),ov.getMonth(),ov.getDate()+1))}}
+function predictions(){let l=latest();if(!l)return null;let avg=averageCycle(), next=new Date(parse(l.start)), today=dateOnly(new Date());while(next<=today)next.setDate(next.getDate()+avg);let ov=new Date(next);ov.setDate(ov.getDate()-14);return {avg,next:iso(next),ov:iso(ov),fertileStart:iso(new Date(ov.getFullYear(),ov.getMonth(),ov.getDate()-5)),fertileEnd:iso(new Date(ov.getFullYear(),ov.getMonth(),ov.getDate()+1))}}
 function inRange(s,a,b){return s>=a&&s<=b}
 function navigate(page){$$('.page').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.pageLink===page));if(page==='settings')renderSettings()}
 function renderAll(){renderDashboard();renderCalendar();renderHistory();renderInsights();renderSettings()}
