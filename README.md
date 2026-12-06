@@ -22,8 +22,9 @@ Có thể đưa các file tĩnh lên GitHub Pages hoặc Cloudflare Pages. Khôn
 2. Nhắn một tin cho bot, lấy `chat_id` từ `getUpdates`.
 3. Deploy `backend/worker.js` lên Cloudflare Workers.
 4. Thêm secret `TELEGRAM_BOT_TOKEN` trong Worker settings và bật Cron Trigger (ví dụ mỗi ngày).
-5. Hoàn thiện `checkReminders`: đọc lịch người dùng từ D1/KV, so ngày dự kiến và gọi `sendTelegram`.
-6. Trong Cài đặt → Telegram, nhập URL Worker và Chat ID, rồi gửi thử.
+5. Tạo D1 database, chạy nội dung `backend/schema.sql`, rồi bind database vào Worker với tên biến `DB`.
+6. Bật Cron Trigger chạy mỗi ngày (ví dụ `0 * * * *` nếu muốn kiểm tra mỗi giờ), thêm secret `TELEGRAM_BOT_TOKEN`, rồi deploy `backend/worker.js`.
+7. Trong Cài đặt → Telegram, nhập URL Worker và Chat ID, rồi gửi thử. Khi lưu, website tự đăng ký ngày kỳ tiếp theo cho Worker.
 
 Website tĩnh không thể tự gửi thông báo khi đóng trên iPhone. Telegram qua Worker Cron mới chạy được khi người dùng không mở website. Web Push trên iPhone cần PWA đã thêm vào Home Screen, HTTPS, quyền thông báo và một backend lưu subscription; đây là giới hạn của nền tảng, không nên giả định là tự động sẵn có.
 
